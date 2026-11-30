@@ -32,7 +32,7 @@ def load_features(manifest, split, per_class):
 
 
 def main():
-    manifest_path = Path("data/EchoGuard_pilot_split.json")
+    manifest_path = Path("data/EchoGuard_stage2_pilot_split.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     # Load training data used by the model to learn classification patterns

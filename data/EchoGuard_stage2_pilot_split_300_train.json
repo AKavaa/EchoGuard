@@ -2819,7 +2819,7 @@
     }
   ],
   "expansion": {
-    "baseline_manifest": "EchoGuard_pilot_split.json",
+    "baseline_manifest": "EchoGuard_stage2_pilot_split.json",
     "selection_seed": 42,
     "added_training_clips_per_class": 50,
     "method": "Randomised round robin across existing PUBG training groups and across range categories. Keep one clip per original range recording ID, draw range audio from session 1, and skip byte-identical files."

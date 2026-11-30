@@ -11,7 +11,7 @@ def main():
         "manifest",
         type=Path,
         nargs="?",
-        default=Path("data/EchoGuard_pilot_split.json"),
+        default=Path("data/EchoGuard_stage2_pilot_split.json"),
     )
     args = parser.parse_args()
 

@@ -1,0 +1,776 @@
+{
+  "purpose": "Stage 1 pilot for identifying gunfire in clips from the PUBG dataset",
+  "selection_seed": 42,
+  "split_sizes_per_class": {
+    "train": 57,
+    "test": 6
+  },
+  "path_root": "data/raw",
+  "selection_method": {
+    "gunfire": "Reuse existing PUBG training and test assignments. Sample across weapon-label groups by taking one candidate per group in rounds.",
+    "no_gunfire": "Assign the complete filename-ID block 2114–2170 to training and the complete block 0391–0396 to the held-out pilot check."
+  },
+  "limitations": [
+    "Weapon labels and filename-ID blocks are proxy groups. Independence of the underlying audio sources has not been established.",
+    "Both classes come from PUBG recordings. This pilot does not evaluate generalisation to other datasets.",
+    "The held-out set is small. Report error counts and treat the results as exploratory."
+  ],
+  "clips": [
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/pump_0m_center_1913.mp3",
+      "group": "pump"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p18c_0m_center_0673.mp3",
+      "group": "p18c"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m4_50m_back_1500.mp3",
+      "group": "m4"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/win_0m_center_0877.mp3",
+      "group": "win"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/sks_0m_center_1669.mp3",
+      "group": "sks"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/k2_0m_center_0551.mp3",
+      "group": "k2"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/gro_0m_center_0526.mp3",
+      "group": "gro"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/mini_0m_center_0638.mp3",
+      "group": "mini"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p92_0m_center_1875.mp3",
+      "group": "p92"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/uzi_0m_center_0830.mp3",
+      "group": "uzi"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/mk_0m_center_0655.mp3",
+      "group": "mk"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/r45_0m_center_1969.mp3",
+      "group": "r45"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/aug_0m_center_0466.mp3",
+      "group": "aug"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p90_0m_center_1642.mp3",
+      "group": "p90"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/verl_0m_center_2055.mp3",
+      "group": "verl"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p1911_0m_center_1855.mp3",
+      "group": "p1911"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/awm_0m_center_0489.mp3",
+      "group": "awm"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/qbz_0m_center_0728.mp3",
+      "group": "qbz"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/vss_0m_center_1741.mp3",
+      "group": "vss"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/g36c_0m_center_0517.mp3",
+      "group": "g36c"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/ump_0m_center_0825.mp3",
+      "group": "ump"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m16_0m_center_0574.mp3",
+      "group": "m16"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m24_400m_right_0219.mp3",
+      "group": "m24"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/vec_0m_center_0841.mp3",
+      "group": "vec"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/ak_600m_front_1230.mp3",
+      "group": "ak"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/dbs_0m_center_0499.mp3",
+      "group": "dbs"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/tomy_0m_center_0807.mp3",
+      "group": "tomy"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/pump_0m_center_0704.mp3",
+      "group": "pump"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p18c_0m_center_0678.mp3",
+      "group": "p18c"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m4_50m_right_1552.mp3",
+      "group": "m4"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/win_0m_center_0879.mp3",
+      "group": "win"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/sks_0m_center_1666.mp3",
+      "group": "sks"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/k2_0m_center_2095.mp3",
+      "group": "k2"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/gro_0m_center_0532.mp3",
+      "group": "gro"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/mini_0m_center_0630.mp3",
+      "group": "mini"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p92_0m_center_1868.mp3",
+      "group": "p92"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/uzi_0m_center_2013.mp3",
+      "group": "uzi"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/mk_0m_center_1832.mp3",
+      "group": "mk"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/r45_0m_center_1961.mp3",
+      "group": "r45"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/aug_0m_center_2077.mp3",
+      "group": "aug"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p90_0m_center_1657.mp3",
+      "group": "p90"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/verl_0m_center_2049.mp3",
+      "group": "verl"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p1911_0m_center_0683.mp3",
+      "group": "p1911"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/awm_0m_center_0483.mp3",
+      "group": "awm"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/qbz_0m_center_2179.mp3",
+      "group": "qbz"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/vss_0m_center_1735.mp3",
+      "group": "vss"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/g36c_0m_center_1813.mp3",
+      "group": "g36c"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/ump_0m_center_2002.mp3",
+      "group": "ump"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m16_0m_center_0569.mp3",
+      "group": "m16"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m24_600m_back_0286.mp3",
+      "group": "m24"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/vec_0m_center_2043.mp3",
+      "group": "vec"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/ak_200m_front_0999.mp3",
+      "group": "ak"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/dbs_0m_center_1756.mp3",
+      "group": "dbs"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/tomy_0m_center_0801.mp3",
+      "group": "tomy"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/pump_0m_center_1910.mp3",
+      "group": "pump"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/p18c_0m_center_0674.mp3",
+      "group": "p18c"
+    },
+    {
+      "split": "train",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m4_200m_left_1379.mp3",
+      "group": "m4"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2114.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2115.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2116.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2117.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2118.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2119.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2120.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2121.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2122.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2123.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2124.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2125.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2126.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2127.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2128.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2129.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2130.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2131.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2132.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2133.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2134.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2135.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2136.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2137.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2138.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2139.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2140.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2141.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2142.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2143.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2144.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2145.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2146.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2147.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2148.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2149.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2150.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2151.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2152.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2153.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2154.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2155.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2156.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2157.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2158.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2159.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2160.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2161.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2162.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2163.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2164.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2165.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2166.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2167.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2168.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2169.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "train",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_2170.mp3",
+      "group": "nogun_id_block_2114_2170"
+    },
+    {
+      "split": "test",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1791.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_0718.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0701.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0593.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_0552.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "gunfire",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1789.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_0391.mp3",
+      "group": "nogun_id_block_0391_0396"
+    },
+    {
+      "split": "test",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_0392.mp3",
+      "group": "nogun_id_block_0391_0396"
+    },
+    {
+      "split": "test",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_0393.mp3",
+      "group": "nogun_id_block_0391_0396"
+    },
+    {
+      "split": "test",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_0394.mp3",
+      "group": "nogun_id_block_0391_0396"
+    },
+    {
+      "split": "test",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_0395.mp3",
+      "group": "nogun_id_block_0391_0396"
+    },
+    {
+      "split": "test",
+      "class": "no_gunfire",
+      "relative_path": "pubg_gun_sound_v2/nogun_None_None_0396.mp3",
+      "group": "nogun_id_block_0391_0396"
+    }
+  ]
+}

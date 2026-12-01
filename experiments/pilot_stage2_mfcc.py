@@ -50,6 +50,11 @@ def main():
         help="Evaluation split. Defaults to validation for MLP and test for Random Forest.",
     )
     parser.add_argument(
+        "--test-manifest",
+        type=Path,
+        help="Separate manifest with test clips. Use with --split test.",
+    )
+    parser.add_argument(
         "--train-per-class",
         type=int,
         help="Use only the first N training clips per class. Defaults to all training clips.",
@@ -58,11 +63,19 @@ def main():
     if args.train_per_class is not None and args.train_per_class < 1:
         parser.error("--train-per-class must be at least 1")
     split = args.split or ("validation" if args.model == "mlp" else "test")
+    if args.test_manifest is not None and split != "test":
+        parser.error("--test-manifest requires --split test")
     split_name = split.capitalize()
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    if not any(clip["split"] == split for clip in manifest["clips"]):
-        parser.error(f"{args.manifest} has no {split} clips")
+    eval_manifest = manifest
+    if args.test_manifest is not None:
+        eval_manifest = json.loads(args.test_manifest.read_text(encoding="utf-8"))
+        test_labels = {clip["class"] for clip in eval_manifest["clips"] if clip["split"] == "test"}
+        if test_labels != {"PUBG", "controlled_firearm"}:
+            parser.error("--test-manifest must contain test clips from both Stage 2 classes")
+    if not any(clip["split"] == split for clip in eval_manifest["clips"]):
+        parser.error(f"{args.test_manifest or args.manifest} has no {split} clips")
 
     # Load training data used by the model to learn classification patterns
     X_train, y_train, _ = load_features(manifest, "train", args.train_per_class)
@@ -86,7 +99,7 @@ def main():
         print("Model: Random Forest (50 trees)")
     model.fit(X_train, y_train)
 
-    X_eval, y_eval, eval_paths = load_features(manifest, split)
+    X_eval, y_eval, eval_paths = load_features(eval_manifest, split)
     print(f"{split_name} features: {X_eval.shape}")
 
     # Predict the classes of the evaluation audio samples

@@ -1,0 +1,918 @@
+{
+  "purpose": "Additional Stage 2 evaluation on previously unused files from the same datasets.",
+  "selection_seed": 42,
+  "path_root": "data/raw",
+  "split_sizes_per_class": {
+    "test": 60
+  },
+  "selection_method": {
+    "PUBG": "Select 12 clips per previously held-out PUBG weapon label. Exclude all paths in the existing Stage 1 and Stage 2 manifests.",
+    "controlled_firearm": "Use one WAV per unused session 2 recording ID. Exclude an ID if any WAV from it appears in an existing Stage 1 or Stage 2 manifest."
+  },
+  "limitations": [
+    "The files are new to the recorded experiments, but some come from weapon or time-based capture groups represented in earlier evaluations.",
+    "This evaluates additional recordings from the same datasets. It is separate from the benchmark planned for audio from fresh labelled videos."
+  ],
+  "clips": [
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1793.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_0506.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_0505.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_0512.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_0509.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1792.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_0508.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_0513.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1795.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1799.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1785.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/dp_0m_center_1786.mp3",
+      "group": "dp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1290.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_0553.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1297.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_0554.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1286.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1294.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1287.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1288.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1296.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1283.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1291.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/kar_0m_center_1298.mp3",
+      "group": "kar"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0594.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0605.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_2107.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0595.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0589.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0591.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0596.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_2112.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_2111.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_2108.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_2106.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/m249_0m_center_0597.mp3",
+      "group": "m249"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_1891.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0695.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0694.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0698.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0693.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0697.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_1895.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_1887.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0696.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0692.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_0700.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/pp_0m_center_1901.mp3",
+      "group": "pp"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_0715.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1922.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1932.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1924.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_0723.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1920.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1927.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1928.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_0714.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_1929.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_0721.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "pubg_gun_sound_v2/qbu_0m_center_0722.mp3",
+      "group": "qbu"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/0495b86d-2f39-4912-916b-0cfbc160cf3d_chan4_v1.wav",
+      "group": "0495b86d-2f39-4912-916b-0cfbc160cf3d",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/090f69a9-885c-45fb-a807-f2661aaeb165_chan0_v2.wav",
+      "group": "090f69a9-885c-45fb-a807-f2661aaeb165",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/0a07b229-7d2b-4d2b-8f32-c94cbc7b1487_chan3_v1.wav",
+      "group": "0a07b229-7d2b-4d2b-8f32-c94cbc7b1487",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:26:35.666-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/0a7c0396-3ac7-462d-b1f6-c73243eb6865_chan1_v1.wav",
+      "group": "0a7c0396-3ac7-462d-b1f6-c73243eb6865",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/0b4a7cf7-8f49-4efd-bab9-0a3102bc2fb4_chan6_v0.wav",
+      "group": "0b4a7cf7-8f49-4efd-bab9-0a3102bc2fb4",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:28:41.090-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/1266f563-7458-4d7b-81bd-8cb56eff1abb_v2.wav",
+      "group": "1266f563-7458-4d7b-81bd-8cb56eff1abb",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/15d53f4b-0e9d-476e-b321-6ca604f89412_chan1_v0.wav",
+      "group": "15d53f4b-0e9d-476e-b321-6ca604f89412",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/19062f3c-9b24-43eb-aa91-797a1babffc3_chan5_v0.wav",
+      "group": "19062f3c-9b24-43eb-aa91-797a1babffc3",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/1a6c051f-185a-479c-957b-55259fcbf287_chan2_v0.wav",
+      "group": "1a6c051f-185a-479c-957b-55259fcbf287",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:28:41.090-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/1f9f6134-5a65-4c68-918d-e37ea70068cb_v2.wav",
+      "group": "1f9f6134-5a65-4c68-918d-e37ea70068cb",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/1ff6e63d-c51b-418b-8fa3-65bd648d957c_v2.wav",
+      "group": "1ff6e63d-c51b-418b-8fa3-65bd648d957c",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/2206e99c-e7ee-493b-902e-1a970a9fc4fe_chan3_v0.wav",
+      "group": "2206e99c-e7ee-493b-902e-1a970a9fc4fe",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:26:35.666-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/23f32d46-ca2c-4b54-bbad-0b0db3a72ffb_mean_v0.wav",
+      "group": "23f32d46-ca2c-4b54-bbad-0b0db3a72ffb",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:28:41.090-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/2635ee28-ca23-48ab-abb1-ec263c623588_chan4_v0.wav",
+      "group": "2635ee28-ca23-48ab-abb1-ec263c623588",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/27c95dc1-e509-4bf6-a7a7-31e49f111fb0_v5.wav",
+      "group": "27c95dc1-e509-4bf6-a7a7-31e49f111fb0",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/305914f4-bd2e-4b56-8473-101726329119_chan1_v0.wav",
+      "group": "305914f4-bd2e-4b56-8473-101726329119",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/36f2e7bb-6cc1-4259-be90-956fb30034e1_v0.wav",
+      "group": "36f2e7bb-6cc1-4259-be90-956fb30034e1",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/3c614c69-5845-4058-8120-5e4de147030a_v3.wav",
+      "group": "3c614c69-5845-4058-8120-5e4de147030a",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/3f294bc9-6278-4040-bbff-7547ca7ecde3_chan2_v0.wav",
+      "group": "3f294bc9-6278-4040-bbff-7547ca7ecde3",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/431c5ed1-1e8f-4e68-9b91-580abc61d091_v1.wav",
+      "group": "431c5ed1-1e8f-4e68-9b91-580abc61d091",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:26:35.666-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/4eb850aa-f3ed-49de-8778-ede8c8fc35d2_v0.wav",
+      "group": "4eb850aa-f3ed-49de-8778-ede8c8fc35d2",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:26:35.666-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/54b9c8d4-2a8d-4140-8bd8-3946b7284acb_chan4_v0.wav",
+      "group": "54b9c8d4-2a8d-4140-8bd8-3946b7284acb",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/56fe6fed-6bf0-475f-b660-770535298f86_v4.wav",
+      "group": "56fe6fed-6bf0-475f-b660-770535298f86",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/579f58f1-7926-4419-93a8-a767a7d388d4_v1.wav",
+      "group": "579f58f1-7926-4419-93a8-a767a7d388d4",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:27:03.990-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/60532491-4adb-4743-8309-b42f2a8abcd5_v2.wav",
+      "group": "60532491-4adb-4743-8309-b42f2a8abcd5",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:23:50.060-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/6320dc5c-a956-40b8-a664-45f1edcf3b3b_chan0_v1.wav",
+      "group": "6320dc5c-a956-40b8-a664-45f1edcf3b3b",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/640ba6fd-94c7-4dc7-8efd-0a50166086e3_v1.wav",
+      "group": "640ba6fd-94c7-4dc7-8efd-0a50166086e3",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:01:09.711-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/654f10ea-c2b0-46de-96c8-defc0b4bf8ee_v0.wav",
+      "group": "654f10ea-c2b0-46de-96c8-defc0b4bf8ee",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:29:03.884-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/79a5a0ea-2fea-4b3e-9b5b-ef8689b9cacb_chan5_v0.wav",
+      "group": "79a5a0ea-2fea-4b3e-9b5b-ef8689b9cacb",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/7b663c39-4592-431a-918e-9f1c960cf7ef_v1.wav",
+      "group": "7b663c39-4592-431a-918e-9f1c960cf7ef",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/7f3eadf2-ba10-49f9-9971-5178e3e2b9f4_v0.wav",
+      "group": "7f3eadf2-ba10-49f9-9971-5178e3e2b9f4",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:02:04.101-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/805e6b14-ad2f-4802-902b-53518cc81464_chan1_v0.wav",
+      "group": "805e6b14-ad2f-4802-902b-53518cc81464",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:28:41.090-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/81b21b3c-70a1-4202-918f-3d896278d405_chan3_v0.wav",
+      "group": "81b21b3c-70a1-4202-918f-3d896278d405",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/85c26437-2241-4b50-ae63-31f799d0e117_v2.wav",
+      "group": "85c26437-2241-4b50-ae63-31f799d0e117",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:27:03.990-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/889f15aa-9b06-472b-8a87-85434b13dc0f_mean_v2.wav",
+      "group": "889f15aa-9b06-472b-8a87-85434b13dc0f",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/907b513b-dd5e-4756-a20c-d785fb4f5dd7_v2.wav",
+      "group": "907b513b-dd5e-4756-a20c-d785fb4f5dd7",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T10:58:04.275-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/9287270b-8ea3-4ffb-909c-5c3c91ba4196_v0.wav",
+      "group": "9287270b-8ea3-4ffb-909c-5c3c91ba4196",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/93e695d5-68d9-4ad8-b1ab-dde5b69b9e0b_v0.wav",
+      "group": "93e695d5-68d9-4ad8-b1ab-dde5b69b9e0b",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/9a7f2d4b-5bf1-46f4-bcbc-56b1c8c067c1_chan6_v0.wav",
+      "group": "9a7f2d4b-5bf1-46f4-bcbc-56b1c8c067c1",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/9b5c4fdb-b0ee-447d-ae1b-1d4576660a4e_v5.wav",
+      "group": "9b5c4fdb-b0ee-447d-ae1b-1d4576660a4e",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:01:09.711-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/a2559144-1297-4aee-9b36-95cb24489cfd_v1.wav",
+      "group": "a2559144-1297-4aee-9b36-95cb24489cfd",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:27:03.990-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/a27a21fe-c4ef-46ef-9cf9-fbcb8c1c9dc3_v1.wav",
+      "group": "a27a21fe-c4ef-46ef-9cf9-fbcb8c1c9dc3",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:01:11.527-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/a39107e3-e899-458f-bc52-1340d67fbbb4_chan4_v0.wav",
+      "group": "a39107e3-e899-458f-bc52-1340d67fbbb4",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/aa284beb-9782-4a6a-b349-602493127f7a_v0.wav",
+      "group": "aa284beb-9782-4a6a-b349-602493127f7a",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:27:03.990-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/affc7396-c98b-45d9-99e3-791fb00b3efe_chan0_v1.wav",
+      "group": "affc7396-c98b-45d9-99e3-791fb00b3efe",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/b23e9f5b-f76c-4c28-bf87-0599a47e0ba4_mean_v3.wav",
+      "group": "b23e9f5b-f76c-4c28-bf87-0599a47e0ba4",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/c08395a3-193f-4038-b9bd-8c21338d4f2d_v0.wav",
+      "group": "c08395a3-193f-4038-b9bd-8c21338d4f2d",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:29:03.884-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/c50ad68f-1fca-41f9-8fad-83e9b51c3504_v1.wav",
+      "group": "c50ad68f-1fca-41f9-8fad-83e9b51c3504",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:02:04.101-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/cad6cdd9-faca-4577-95f4-4be31f757b0c_chan6_v0.wav",
+      "group": "cad6cdd9-faca-4577-95f4-4be31f757b0c",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:26:35.666-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/d2cb416c-68ee-4884-a7f3-76949cd6af1d_v0.wav",
+      "group": "d2cb416c-68ee-4884-a7f3-76949cd6af1d",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:28:41.090-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/da1019cd-4fdd-404c-a76f-e3fa43997a28_chan3_v0.wav",
+      "group": "da1019cd-4fdd-404c-a76f-e3fa43997a28",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/dd9aa26c-2b08-41fe-85e3-fbc36613ebb0_chan2_v0.wav",
+      "group": "dd9aa26c-2b08-41fe-85e3-fbc36613ebb0",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/e481969e-a5dc-4de9-9300-0b91b66a3a07_mean_v0.wav",
+      "group": "e481969e-a5dc-4de9-9300-0b91b66a3a07",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:01:50.775-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/e73d935b-ddfa-4139-91d6-9d2f68994770_chan1_v0.wav",
+      "group": "e73d935b-ddfa-4139-91d6-9d2f68994770",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T09:57:19.751-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/e782f1a4-8cbd-4335-a97e-d90e744de9f7_chan0_v0.wav",
+      "group": "e782f1a4-8cbd-4335-a97e-d90e744de9f7",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T09:59:51.487-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/f1ea3a1c-030f-4275-b3b4-28bb0cd694b2_chan1_v0.wav",
+      "group": "f1ea3a1c-030f-4275-b3b4-28bb0cd694b2",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T10:23:28.540-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/f771a47d-d067-4afe-a9f8-2b8a0661785b_chan0_v0.wav",
+      "group": "f771a47d-d067-4afe-a9f8-2b8a0661785b",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T10:26:35.666-05:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/fa1fa8fa-1e78-4803-b74a-36a49d628d8e_v0.wav",
+      "group": "fa1fa8fa-1e78-4803-b74a-36a49d628d8e",
+      "session": "2",
+      "category": "AR15",
+      "capture_group": "session-2/AR15/2021-11-22T11:02:04.101-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/fc8aad5b-6062-4512-8364-5ab905b2faea_v5.wav",
+      "group": "fc8aad5b-6062-4512-8364-5ab905b2faea",
+      "session": "2",
+      "category": "38cal",
+      "capture_group": "session-2/38cal/2021-11-22T10:58:04.275-04:00"
+    },
+    {
+      "split": "test",
+      "class": "controlled_firearm",
+      "relative_path": "edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/ff9e990f-689b-4608-8fc2-790b6a6231e8_v0.wav",
+      "group": "ff9e990f-689b-4608-8fc2-790b6a6231e8",
+      "session": "2",
+      "category": "12gauge",
+      "capture_group": "session-2/12gauge/2021-11-22T11:29:03.884-04:00"
+    }
+  ]
+}

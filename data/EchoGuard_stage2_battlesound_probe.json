@@ -1,0 +1,714 @@
+{
+  "purpose": "Measure Stage 2 prediction rates on a random sample of external PUBG weapon effects.",
+  "evaluation_type": "pubg_weapon_effects_probe",
+  "path_root": "data/raw",
+  "source": "https://sites.google.com/view/battlesound",
+  "selection_seed": 42,
+  "selection_method": "Sample 100 entries without replacement from the 5,525 WAVs in val/1.",
+  "limitations": [
+    "PUBG identifies the source game. The weapon-effect label includes gunfire and explosions.",
+    "This archive has half-second, 16 kHz audio and no mapping from WAV filenames to source videos."
+  ],
+  "clips": [
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/108.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/417.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/443.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/515.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/538.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/540.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/734.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/777.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/941.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1101.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1156.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1187.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1309.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1323.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1455.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1529.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1542.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1605.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1688.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1710.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1715.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/1853.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2061.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2287.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2518.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2587.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2639.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2658.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/2785.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3124.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3233.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3415.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3441.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3495.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3553.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3565.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3576.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3615.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3706.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3729.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3797.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/3799.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4012.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4015.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4322.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4358.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4367.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4404.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4502.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4563.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4568.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4569.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4760.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/4821.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5158.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5296.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5496.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5558.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5615.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5806.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5877.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5924.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/5975.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6055.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6161.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6183.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6193.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6194.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6499.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6789.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6827.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/6842.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/7252.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/7309.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/7408.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/7449.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/8203.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/8657.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/8685.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/8848.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/8854.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/8974.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9055.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9134.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9375.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9536.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9555.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9724.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9752.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9830.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/9984.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10144.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10257.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10267.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10324.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10331.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10479.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10524.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10699.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    },
+    {
+      "split": "test",
+      "class": "PUBG",
+      "relative_path": "battlesound/val/1/10848.wav",
+      "source_category": "weapon_effect",
+      "gunfire_verified": false
+    }
+  ]
+}

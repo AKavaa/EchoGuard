@@ -43,24 +43,31 @@ def parse_args():
     return args
 
 
+def extract_features(mono, sample_rate, n_mfcc, *, add_loud_fraction=False):
+    mfcc = librosa.feature.mfcc(y=mono, sr=sample_rate, n_mfcc=n_mfcc)
+
+    # Each coefficient contributes its mean and standard deviation.
+    features = np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1)])
+    if add_loud_fraction:
+        frame_size = round(0.025 * sample_rate)
+        rms = librosa.feature.rms(y=mono, frame_length=frame_size, hop_length=frame_size)[0]
+        # Count frames louder than half the clip’s loudest frame.
+        loud_fraction = (rms > 0.5 * rms.max()).mean()
+        features = np.append(features, loud_fraction)
+    return features
+
+
 def load_features(clips, audio_root, n_mfcc, *, add_loud_fraction=False):
     rows = []
     for clip in clips:
         audio, sample_rate = sf.read(
             audio_root / clip["relative_path"], dtype="float32", always_2d=True
         )
-        mono = audio.mean(axis=1)
-        mfcc = librosa.feature.mfcc(y=mono, sr=sample_rate, n_mfcc=n_mfcc)
-
-        # Each coefficient contributes its mean and standard deviation.
-        features = np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1)])
-        if add_loud_fraction:
-            frame_size = round(0.025 * sample_rate)
-            rms = librosa.feature.rms(y=mono, frame_length=frame_size, hop_length=frame_size)[0]
-            # Count frames louder than half the clip’s loudest frame.
-            loud_fraction = (rms > 0.5 * rms.max()).mean()
-            features = np.append(features, loud_fraction)
-        rows.append(features)
+        rows.append(
+            extract_features(
+                audio.mean(axis=1), sample_rate, n_mfcc, add_loud_fraction=add_loud_fraction
+            )
+        )
     return np.stack(rows)
 
 

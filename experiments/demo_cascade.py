@@ -1,0 +1,152 @@
+import argparse
+import json
+import math
+import shutil
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import librosa
+import numpy as np
+import soundfile as sf
+from pilot_stage1_mfcc import extract_features as stage1_features
+from pilot_stage1_mfcc import load_features as stage1_training_features
+from pilot_stage2_mfcc import extract_features as stage2_features
+from pilot_stage2_mfcc import load_features as stage2_training_features
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+DETECTION_RATE = 44_100
+CLASSIFICATION_RATE = 16_000
+DETECTION_THRESHOLD = 0.51
+
+
+def train_models(repo_root):
+    data = repo_root / "data"
+    stage1 = json.loads((data / "EchoGuard_stage1_urban_negatives.json").read_text())
+    train_clips = [clip for clip in stage1["clips"] if clip["split"] == "train"]
+    x1 = stage1_training_features(
+        train_clips, repo_root / stage1["path_root"], 10, add_loud_fraction=True
+    )
+    detector = RandomForestClassifier(n_estimators=50, random_state=42)
+    detector.fit(x1, [clip["class"] for clip in train_clips])
+
+    stage2 = json.loads((data / "EchoGuard_stage2_1000_train.json").read_text())
+    stage2["path_root"] = str(repo_root / stage2["path_root"])
+    x2, y2, _ = stage2_training_features(
+        stage2, "train", per_class=250, target_rate=CLASSIFICATION_RATE
+    )
+    classifier = make_pipeline(
+        StandardScaler(),
+        MLPClassifier(
+            hidden_layer_sizes=(32, 16), activation="relu", max_iter=500, random_state=42
+        ),
+    )
+    classifier.fit(x2, y2)
+    return detector, classifier
+
+
+def read_audio(ffmpeg, path, wav):
+    result = subprocess.run(
+        [
+            ffmpeg,
+            "-nostdin",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(path),
+            "-map",
+            "0:a:0",
+            "-c:a",
+            "pcm_f32le",
+            str(wav),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode:
+        raise ValueError(f"Could not extract audio from {path}: {result.stderr.strip()}")
+    samples, sample_rate = sf.read(wav, dtype="float32", always_2d=True)
+    if not len(samples) or not np.isfinite(samples).all():
+        raise ValueError(f"{path} has no usable audio samples")
+    mono = samples.mean(axis=1)
+    if sample_rate != DETECTION_RATE:
+        mono = librosa.resample(mono, orig_sr=sample_rate, target_sr=DETECTION_RATE)
+    return mono
+
+
+def print_predictions(name, audio, window_seconds, detector, classifier):
+    frames = round(window_seconds * DETECTION_RATE) if window_seconds else len(audio)
+    hop = max(1, frames // 2)
+    last_start = max(0, len(audio) - frames)
+    gunfire_column = detector.classes_.tolist().index("gunfire")
+    print(f"\n{name}")
+    print(f"{'Start':>8} {'End':>8} {'Gunfire score':>15}  {'Stage 2 label':<20} {'Stage 2 score'}")
+    for start in [*range(0, last_start, hop), last_start]:
+        end = min(start + frames, len(audio))
+        window = audio[start:end]
+        features = stage1_features(window, DETECTION_RATE, 10, add_loud_fraction=True)
+        gunfire_score = detector.predict_proba(features[None, :])[0, gunfire_column]
+        label = "—"
+        score = "—"
+        if gunfire_score >= DETECTION_THRESHOLD:
+            features = stage2_features(window, DETECTION_RATE, target_rate=CLASSIFICATION_RATE)
+            scores = classifier.predict_proba(features[None, :])[0]
+            index = scores.argmax()
+            label = classifier.classes_[index]
+            score = f"{scores[index]:.3f}"
+        print(
+            f"{start / DETECTION_RATE:7.2f}s {end / DETECTION_RATE:7.2f}s "
+            f"{gunfire_score:15.3f}  {label:<20} {score}"
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run EchoGuard's two stages on audio or video.")
+    parser.add_argument("media", nargs="+", type=Path, help="Local audio or video files.")
+    parser.add_argument(
+        "--window-seconds",
+        type=float,
+        help="Scan in half-overlapping windows. Defaults to one prediction per file.",
+    )
+    parser.add_argument(
+        "--join", action="store_true", help="Scan the files as one timeline. Default window: 3 s."
+    )
+    args = parser.parse_args()
+    seconds = args.window_seconds
+    if seconds is not None and (not math.isfinite(seconds) or seconds < 1 / DETECTION_RATE):
+        parser.error("--window-seconds must be a positive, finite duration of at least one sample")
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        parser.error("FFmpeg must be available on PATH")
+
+    try:
+        with TemporaryDirectory() as directory:
+            wav = Path(directory) / "input.wav"
+            inputs = [(path.name, read_audio(ffmpeg, path.resolve(), wav)) for path in args.media]
+        print("Fitting the Stage 1 Random Forest and Stage 2 MLP from their training manifests.")
+        detector, classifier = train_models(Path(__file__).resolve().parents[1])
+    except (OSError, ValueError, sf.LibsndfileError) as error:
+        parser.exit(1, f"Unable to run EchoGuard: {error}\n")
+
+    print(f"Stage 1 threshold {DETECTION_THRESHOLD:.2f}. A dash means Stage 1 filtered the window.")
+    if args.join:
+        offset = 0
+        print("\nJoined input ranges:")
+        for name, audio in inputs:
+            end = offset + len(audio)
+            print(f"  {offset / DETECTION_RATE:.2f}s–{end / DETECTION_RATE:.2f}s  {name}")
+            offset = end
+        joined = np.concatenate([audio for _, audio in inputs])
+        print_predictions("Joined timeline", joined, seconds or 3.0, detector, classifier)
+    else:
+        for name, audio in inputs:
+            print_predictions(name, audio, seconds, detector, classifier)
+
+
+if __name__ == "__main__":
+    main()

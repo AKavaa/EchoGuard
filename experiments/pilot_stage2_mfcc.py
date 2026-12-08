@@ -1,5 +1,6 @@
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 
 import librosa
@@ -11,7 +12,15 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-def load_features(manifest, split, per_class=None):
+def extract_features(mono, sample_rate, *, target_rate=None):
+    if target_rate is not None and sample_rate != target_rate:
+        mono = librosa.resample(mono, orig_sr=sample_rate, target_sr=target_rate)
+        sample_rate = target_rate
+    mfcc = librosa.feature.mfcc(y=mono, sr=sample_rate, n_mfcc=13)
+    return np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1)])
+
+
+def load_features(manifest, split, per_class=None, *, target_rate=None):
     rows = []
     labels = []
     paths = []
@@ -25,10 +34,7 @@ def load_features(manifest, split, per_class=None):
         for clip in clips[:per_class]:
             audio_path = audio_root / clip["relative_path"]
             audio, sample_rate = sf.read(audio_path, dtype="float32", always_2d=True)
-            mono = audio.mean(axis=1)
-            mfcc = librosa.feature.mfcc(y=mono, sr=sample_rate, n_mfcc=13)
-
-            rows.append(np.concatenate([mfcc.mean(axis=1), mfcc.std(axis=1)]))
+            rows.append(extract_features(audio.mean(axis=1), sample_rate, target_rate=target_rate))
             labels.append(label)
             paths.append(audio_path)
 
@@ -69,11 +75,15 @@ def main():
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     eval_manifest = manifest
+    is_pubg_probe = False
     if args.test_manifest is not None:
         eval_manifest = json.loads(args.test_manifest.read_text(encoding="utf-8"))
+        is_pubg_probe = eval_manifest.get("evaluation_type") == "pubg_weapon_effects_probe"
         test_labels = {clip["class"] for clip in eval_manifest["clips"] if clip["split"] == "test"}
-        if test_labels != {"PUBG", "controlled_firearm"}:
-            parser.error("--test-manifest must contain test clips from both Stage 2 classes")
+        expected_labels = {"PUBG"} if is_pubg_probe else {"PUBG", "controlled_firearm"}
+        if test_labels != expected_labels:
+            label_names = ", ".join(sorted(expected_labels))
+            parser.error(f"--test-manifest must contain test labels {label_names}")
     if not any(clip["split"] == split for clip in eval_manifest["clips"]):
         parser.error(f"{args.test_manifest or args.manifest} has no {split} clips")
 
@@ -104,6 +114,15 @@ def main():
 
     # Predict the classes of the evaluation audio samples
     predictions = model.predict(X_eval)
+    if is_pubg_probe:
+        counts = Counter(predictions)
+        print("\nBattleSound weapon-effect probe predictions:")
+        for label in ("PUBG", "controlled_firearm"):
+            count = counts[label]
+            print(f"  {label}: {count}/{len(predictions)} ({count / len(predictions):.1%})")
+        print("Gunfire content is unverified. These figures are prediction rates.")
+        return
+
     misclassified = []
 
     # compare predicted labels with the actual labels

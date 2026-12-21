@@ -1,8 +1,6 @@
 import { useState } from "react"
-import { ArrowUpRight, ListFilter } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Table,
   TableBody,
@@ -11,58 +9,46 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { formatTime } from "@/lib/analysis"
-import type { AnalysisResult, WindowPrediction } from "@/lib/analysis"
+import { formatSource, formatTime } from "@/lib/analysis"
+import type { AnalysisResult } from "@/lib/analysis"
 
 interface ResultsProps {
   result: AnalysisResult | null
   selectedStart: number | null
-  onSeek: (window: WindowPrediction) => void
+  onSeek: (seconds: number) => void
 }
 
 export function DataTable({ result, selectedStart, onSeek }: ResultsProps) {
-  const [filter, setFilter] = useState<"flagged" | "all">("flagged")
-  // A Stage 2 label means this window passed the Stage 1 threshold.
-  const flagged = result?.windows.filter((window) => window.stage2_label !== null) ?? []
+  const [filter, setFilter] = useState<"flagged" | "all">("all")
+  const flagged = result?.windows.filter((window) => window.gunfire_score >= result.threshold) ?? []
   const rows = filter === "flagged" ? flagged : (result?.windows ?? [])
 
   return (
-    <Card id="results" className="scroll-mt-20">
-      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <CardTitle>Window results</CardTitle>
-          <CardDescription>Review a flagged time range and its model scores.</CardDescription>
+    <div className="min-w-0 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-sm font-medium">Window predictions</h3>
+        <div className="flex gap-1 rounded-md bg-muted p-1" aria-label="Filter results">
+          {(["all", "flagged"] as const).map((value) => (
+            <Button
+              key={value}
+              size="sm"
+              variant={filter === value ? "secondary" : "ghost"}
+              onClick={() => setFilter(value)}
+              aria-pressed={filter === value}
+              className={filter === value ? "bg-background shadow-xs" : ""}
+            >
+              {value === "all" ? "All" : "Flagged"}{" "}
+              {result && (value === "all" ? result.windows.length : flagged.length)}
+            </Button>
+          ))}
         </div>
-        <div className="flex shrink-0 gap-1 rounded-lg bg-muted p-1" aria-label="Filter results">
-          <Button
-            size="sm"
-            variant={filter === "flagged" ? "secondary" : "ghost"}
-            onClick={() => setFilter("flagged")}
-            aria-pressed={filter === "flagged"}
-            className={filter === "flagged" ? "bg-background shadow-xs" : ""}
-          >
-            Flagged {result && flagged.length}
-          </Button>
-          <Button
-            size="sm"
-            variant={filter === "all" ? "secondary" : "ghost"}
-            onClick={() => setFilter("all")}
-            aria-pressed={filter === "all"}
-            className={filter === "all" ? "bg-background shadow-xs" : ""}
-          >
-            All windows {result && result.windows.length}
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent>
-        {rows.length === 0 ? (
-          <div className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center text-sm text-muted-foreground">
-            <ListFilter className="size-5" strokeWidth={1.5} />
-            {result
-              ? "No windows passed the detection threshold."
-              : "Upload and analyse a video to see results here."}
-          </div>
-        ) : (
+      </div>
+      {rows.length === 0 ? (
+        <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
+          {result ? "No flagged audio windows." : "Analyse a video to view the model outputs."}
+        </p>
+      ) : (
+        <div className="overflow-hidden rounded-lg border">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40">
@@ -81,7 +67,7 @@ export function DataTable({ result, selectedStart, onSeek }: ResultsProps) {
                   <TableCell>
                     <button
                       className="flex items-center gap-1.5 whitespace-nowrap font-medium tabular-nums text-primary hover:underline"
-                      onClick={() => onSeek(window)}
+                      onClick={() => onSeek(window.start)}
                       type="button"
                     >
                       {formatTime(window.start)}–{formatTime(window.end)}{" "}
@@ -90,19 +76,14 @@ export function DataTable({ result, selectedStart, onSeek }: ResultsProps) {
                   </TableCell>
                   <TableCell className="tabular-nums">{window.gunfire_score.toFixed(3)}</TableCell>
                   <TableCell>
-                    {window.stage2_label === "PUBG" ? (
-                      <Badge variant="outline" className="border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-400/30 dark:bg-blue-400/10 dark:text-blue-300">
-                        PUBG
-                      </Badge>
-                    ) : window.stage2_label === "controlled_firearm" ? (
-                      <Badge
-                        variant="outline"
-                        className="border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300"
-                      >
-                        Controlled firearm
-                      </Badge>
+                    {window.stage2_label ? (
+                      formatSource(window.stage2_label)
                     ) : (
-                      <span className="text-xs text-muted-foreground">Filtered</span>
+                      <span className="text-xs text-muted-foreground">
+                        {window.gunfire_score >= (result?.threshold ?? 0)
+                          ? "Source unavailable"
+                          : "Filtered"}
+                      </span>
                     )}
                   </TableCell>
                   <TableCell className="text-right tabular-nums text-muted-foreground">
@@ -112,8 +93,8 @@ export function DataTable({ result, selectedStart, onSeek }: ResultsProps) {
               ))}
             </TableBody>
           </Table>
-        )}
-      </CardContent>
-    </Card>
+        </div>
+      )}
+    </div>
   )
 }

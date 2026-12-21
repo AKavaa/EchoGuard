@@ -3,28 +3,47 @@ import json
 import math
 import shutil
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import librosa
 import numpy as np
 import soundfile as sf
-from pilot_stage1_mfcc import extract_features as stage1_features
-from pilot_stage1_mfcc import load_features as stage1_training_features
-from pilot_stage2_mfcc import extract_features as stage2_features
-from pilot_stage2_mfcc import load_features as stage2_training_features
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+# Support both the direct experiment command and imports from the web API.
+if __package__:
+    from .pilot_stage1_mfcc import extract_features as stage1_features
+    from .pilot_stage1_mfcc import load_features as stage1_training_features
+    from .pilot_stage2_mfcc import extract_features as stage2_features
+    from .pilot_stage2_mfcc import load_features as stage2_training_features
+else:
+    from pilot_stage1_mfcc import extract_features as stage1_features
+    from pilot_stage1_mfcc import load_features as stage1_training_features
+    from pilot_stage2_mfcc import extract_features as stage2_features
+    from pilot_stage2_mfcc import load_features as stage2_training_features
 
 DETECTION_RATE = 44_100
 CLASSIFICATION_RATE = 16_000
 DETECTION_THRESHOLD = 0.51
 
 
+@dataclass(frozen=True)  # Store the prediction results for each audio window.
+class WindowPrediction:
+    start: float
+    end: float
+    gunfire_score: float
+    stage2_label: str | None
+    stage2_score: float | None
+
+
 def train_models(repo_root):
     data = repo_root / "data"
+    # Load the Stage 1 training data and fit the Random Forest.
     stage1 = json.loads((data / "EchoGuard_stage1_urban_negatives.json").read_text())
     train_clips = [clip for clip in stage1["clips"] if clip["split"] == "train"]
     x1 = stage1_training_features(
@@ -33,6 +52,7 @@ def train_models(repo_root):
     detector = RandomForestClassifier(n_estimators=50, random_state=42)
     detector.fit(x1, [clip["class"] for clip in train_clips])
 
+    # Train the Stage 2 MLP using consistently resampled audio.
     stage2 = json.loads((data / "EchoGuard_stage2_1000_train.json").read_text())
     stage2["path_root"] = str(repo_root / stage2["path_root"])
     x2, y2, _ = stage2_training_features(
@@ -73,35 +93,54 @@ def read_audio(ffmpeg, path, wav):
     samples, sample_rate = sf.read(wav, dtype="float32", always_2d=True)
     if not len(samples) or not np.isfinite(samples).all():
         raise ValueError(f"{path} has no usable audio samples")
+    # Combine the audio channels and resample for Stage 1.
     mono = samples.mean(axis=1)
     if sample_rate != DETECTION_RATE:
         mono = librosa.resample(mono, orig_sr=sample_rate, target_sr=DETECTION_RATE)
     return mono
 
 
-def print_predictions(name, audio, window_seconds, detector, classifier):
+def predict_windows(audio, window_seconds, detector, classifier):
     frames = round(window_seconds * DETECTION_RATE) if window_seconds else len(audio)
+    # Advance by half a window to keep neighbouring windows overlapping.
     hop = max(1, frames // 2)
     last_start = max(0, len(audio) - frames)
     gunfire_column = detector.classes_.tolist().index("gunfire")
-    print(f"\n{name}")
-    print(f"{'Start':>8} {'End':>8} {'Gunfire score':>15}  {'Stage 2 label':<20} {'Stage 2 score'}")
+
     for start in [*range(0, last_start, hop), last_start]:
         end = min(start + frames, len(audio))
         window = audio[start:end]
         features = stage1_features(window, DETECTION_RATE, 10, add_loud_fraction=True)
-        gunfire_score = detector.predict_proba(features[None, :])[0, gunfire_column]
-        label = "—"
-        score = "—"
+        gunfire_score = float(detector.predict_proba(features[None, :])[0, gunfire_column])
+        label = None
+        score = None
+        # Run Stage 2 only when Stage 1 flags the window.
         if gunfire_score >= DETECTION_THRESHOLD:
             features = stage2_features(window, DETECTION_RATE, target_rate=CLASSIFICATION_RATE)
             scores = classifier.predict_proba(features[None, :])[0]
             index = scores.argmax()
-            label = classifier.classes_[index]
-            score = f"{scores[index]:.3f}"
+            label = str(classifier.classes_[index])
+            score = float(scores[index])
+
+        # Return a structured prediction for the terminal or web API.
+        yield WindowPrediction(
+            start=start / DETECTION_RATE,
+            end=end / DETECTION_RATE,
+            gunfire_score=gunfire_score,
+            stage2_label=label,
+            stage2_score=score,
+        )
+
+
+def print_predictions(name, audio, window_seconds, detector, classifier):
+    print(f"\n{name}")
+    print(f"{'Start':>8} {'End':>8} {'Gunfire score':>15}  {'Stage 2 label':<20} {'Stage 2 score'}")
+    for result in predict_windows(audio, window_seconds, detector, classifier):
+        label = result.stage2_label or "—"
+        score = f"{result.stage2_score:.3f}" if result.stage2_score is not None else "—"
         print(
-            f"{start / DETECTION_RATE:7.2f}s {end / DETECTION_RATE:7.2f}s "
-            f"{gunfire_score:15.3f}  {label:<20} {score}"
+            f"{result.start:7.2f}s {result.end:7.2f}s "
+            f"{result.gunfire_score:15.3f}  {label:<20} {score}"
         )
 
 

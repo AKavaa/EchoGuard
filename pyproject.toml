@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 deep-learning = ["torch>=2.2"]
 dev = ["pre-commit>=4.0", "pytest>=8.0", "ruff>=0.8"]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.32,<1", "python-multipart>=0.0.18,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

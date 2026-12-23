@@ -30,6 +30,7 @@ else:
 DETECTION_RATE = 44_100
 CLASSIFICATION_RATE = 16_000
 DETECTION_THRESHOLD = 0.51
+STAGE1_MANIFEST = Path("data/EchoGuard_stage1_urban_negatives.json")
 
 
 @dataclass(frozen=True)  # Store the prediction results for each audio window.
@@ -41,10 +42,10 @@ class WindowPrediction:
     stage2_score: float | None
 
 
-def train_models(repo_root):
+def train_models(repo_root, stage1_manifest=STAGE1_MANIFEST):
     data = repo_root / "data"
     # Load the Stage 1 training data and fit the Random Forest.
-    stage1 = json.loads((data / "EchoGuard_stage1_urban_negatives.json").read_text())
+    stage1 = json.loads((repo_root / stage1_manifest).read_text())
     train_clips = [clip for clip in stage1["clips"] if clip["split"] == "train"]
     x1 = stage1_training_features(
         train_clips, repo_root / stage1["path_root"], 10, add_loud_fraction=True
@@ -155,6 +156,12 @@ def main():
     parser.add_argument(
         "--join", action="store_true", help="Scan the files as one timeline. Default window: 3 s."
     )
+    parser.add_argument(
+        "--stage1-manifest",
+        type=Path,
+        default=STAGE1_MANIFEST,
+        help="Choose the Stage 1 training data for a comparison experiment.",
+    )
     args = parser.parse_args()
     seconds = args.window_seconds
     if seconds is not None and (not math.isfinite(seconds) or seconds < 1 / DETECTION_RATE):
@@ -168,7 +175,10 @@ def main():
             wav = Path(directory) / "input.wav"
             inputs = [(path.name, read_audio(ffmpeg, path.resolve(), wav)) for path in args.media]
         print("Fitting the Stage 1 Random Forest and Stage 2 MLP from their training manifests.")
-        detector, classifier = train_models(Path(__file__).resolve().parents[1])
+        print(f"Stage 1 training manifest: {args.stage1_manifest}")
+        detector, classifier = train_models(
+            Path(__file__).resolve().parents[1], args.stage1_manifest
+        )
     except (OSError, ValueError, sf.LibsndfileError) as error:
         parser.exit(1, f"Unable to run EchoGuard: {error}\n")
 

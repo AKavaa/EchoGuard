@@ -17,6 +17,7 @@ from experiments.demo_cascade import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+STAGE1_MANIFEST = Path("data/EchoGuard_stage1_video_diversity.json")
 WINDOW_SECONDS = 3.0
 MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 
@@ -37,7 +38,7 @@ async def lifespan(app: FastAPI):
         raise RuntimeError("FFmpeg must be available on PATH")
     app.state.ffmpeg = ffmpeg
     # Fit both models once when the API server starts.
-    app.state.detector, app.state.classifier = train_models(REPO_ROOT)
+    app.state.detector, app.state.classifier = train_models(REPO_ROOT, STAGE1_MANIFEST)
     yield
 
 
@@ -47,7 +48,12 @@ app = FastAPI(title="EchoGuard", version="0.1.0", lifespan=lifespan)
 # Let the frontend check whether the pipeline is ready.
 @app.get("/api/health")
 def health():
-    return {"status": "ready", "threshold": DETECTION_THRESHOLD, "window_seconds": WINDOW_SECONDS}
+    return {
+        "status": "ready",
+        "threshold": DETECTION_THRESHOLD,
+        "window_seconds": WINDOW_SECONDS,
+        "stage1_manifest": STAGE1_MANIFEST.name,
+    }
 
 
 @app.post("/api/analyze", response_model=AnalysisResponse)

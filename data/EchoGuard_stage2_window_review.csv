@@ -1,0 +1,61 @@
+id,relative_path,label,start_seconds,status,evidence
+PUBG-01,pubg_gun_sound_v2/r45_0m_center_1975.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-02,pubg_gun_sound_v2/g36c_0m_center_0517.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-03,pubg_gun_sound_v2/mk_0m_center_1832.mp3,PUBG,0.86612245,pending,listen to the matching preview
+PUBG-04,pubg_gun_sound_v2/tomy_0m_center_0801.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-05,pubg_gun_sound_v2/win_0m_center_0871.mp3,PUBG,1.50000000,pending,listen to the matching preview
+PUBG-06,pubg_gun_sound_v2/vec_0m_center_2033.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-07,pubg_gun_sound_v2/dbs_0m_center_0499.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-08,pubg_gun_sound_v2/m16_0m_center_0567.mp3,PUBG,3.00000000,pending,listen to the matching preview
+PUBG-09,pubg_gun_sound_v2/pump_0m_center_1910.mp3,PUBG,2.14612245,pending,listen to the matching preview
+PUBG-10,pubg_gun_sound_v2/ak_100m_back_0894.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-11,pubg_gun_sound_v2/verl_0m_center_2055.mp3,PUBG,1.50000000,pending,listen to the matching preview
+PUBG-12,pubg_gun_sound_v2/k2_0m_center_2098.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-13,pubg_gun_sound_v2/vss_0m_center_1735.mp3,PUBG,0.76163265,pending,listen to the matching preview
+PUBG-14,pubg_gun_sound_v2/sks_0m_center_0770.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-15,pubg_gun_sound_v2/gro_0m_center_2087.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-16,pubg_gun_sound_v2/m24_400m_left_0182.mp3,PUBG,0.76163265,pending,listen to the matching preview
+PUBG-17,pubg_gun_sound_v2/mini_0m_center_0643.mp3,PUBG,2.25061224,pending,listen to the matching preview
+PUBG-18,pubg_gun_sound_v2/awm_0m_center_0496.mp3,PUBG,4.05306122,pending,listen to the matching preview
+PUBG-19,pubg_gun_sound_v2/p90_0m_center_1643.mp3,PUBG,3.00000000,pending,listen to the matching preview
+PUBG-20,pubg_gun_sound_v2/aug_0m_center_2077.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-21,pubg_gun_sound_v2/qbz_0m_center_2179.mp3,PUBG,1.46693878,pending,listen to the matching preview
+PUBG-22,pubg_gun_sound_v2/p18c_0m_center_0673.mp3,PUBG,2.56408163,pending,listen to the matching preview
+PUBG-23,pubg_gun_sound_v2/ump_0m_center_2002.mp3,PUBG,2.35510204,pending,listen to the matching preview
+PUBG-24,pubg_gun_sound_v2/m4_50m_back_1500.mp3,PUBG,0.84000000,pending,listen to the matching preview
+PUBG-25,pubg_gun_sound_v2/p92_0m_center_1875.mp3,PUBG,2.25061224,pending,listen to the matching preview
+PUBG-26,pubg_gun_sound_v2/uzi_0m_center_0830.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-27,pubg_gun_sound_v2/p1911_0m_center_0684.mp3,PUBG,0.00000000,pending,listen to the matching preview
+PUBG-28,pubg_gun_sound_v2/r45_0m_center_1969.mp3,PUBG,1.36244898,pending,listen to the matching preview
+PUBG-29,pubg_gun_sound_v2/g36c_0m_center_1806.mp3,PUBG,1.50000000,pending,listen to the matching preview
+PUBG-30,pubg_gun_sound_v2/mk_0m_center_1829.mp3,PUBG,1.50000000,pending,listen to the matching preview
+RANGE-01,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/d735d982-c6bb-4a60-9cc7-5c2f6d06da93_chan0_v0.wav,controlled_firearm,0.39743764,confirmed,dataset shot timestamps
+RANGE-02,edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/b5e04922-0cd9-4810-86d3-9f93e16124ad_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-03,edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/ca2a3f01-63b4-47c9-b327-e9d93bf01ac2_v1.wav,controlled_firearm,1.50000000,confirmed,dataset shot timestamps
+RANGE-04,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/64f40277-43f3-46d4-ba9b-9552e2123cd8_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-05,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/bfcbf987-3056-4cf3-a40b-b209a365b672_chan0_v0.wav,controlled_firearm,1.28274376,confirmed,dataset shot timestamps
+RANGE-06,edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/a2eff80b-aeb3-46f1-a630-73c7f8afc797_v6.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-07,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/9e0b526e-e70d-434b-9a54-36c2529338ea_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-08,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/09852d76-8a70-4330-9fe6-eb77961c2f4d_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-09,edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/ad0d42e0-6945-4557-8650-b2713fbc4df9_v0.wav,controlled_firearm,4.50000000,confirmed,dataset shot timestamps
+RANGE-10,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/e074e5f5-465f-433f-a15d-ac6512ec1de2_chan6_v0.wav,controlled_firearm,1.50000000,confirmed,dataset shot timestamps
+RANGE-11,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/9437417e-eb36-4ac3-9b94-e0729d3538ed_v0.wav,controlled_firearm,1.50000000,confirmed,dataset shot timestamps
+RANGE-12,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/bb5a8b3f-3724-456e-83e1-55f5ca5ac68a_chan2_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-13,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/cfde646e-bf55-425c-bf79-c8d263eb7e7a_v0.wav,controlled_firearm,1.50000000,confirmed,dataset shot timestamps
+RANGE-14,edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/d31d3dec-08ba-4dfe-a64b-88a1ee4a5841_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-15,edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/32ad3f19-100d-4e0f-9cd5-e5abf3e3b9d0_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-16,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/25066e4e-4e6f-4b9b-abd2-c7b7369a639b_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-17,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/c3bd5baf-fac3-48f7-b4b8-feb901710807_v1.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-18,edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/6ec0282d-1320-40e2-8ea0-21735864de2e_v0.wav,controlled_firearm,1.19251701,confirmed,dataset shot timestamps
+RANGE-19,edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/fbd7f8cc-ad9e-4f74-8c4b-14a4af271113_chan0_v0.wav,controlled_firearm,1.50000000,confirmed,dataset shot timestamps
+RANGE-20,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/8b94cbfb-1e86-4adb-a90a-1f485c39df9e_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-21,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/dc1d4228-5750-4fc5-a821-e2c6f1dd0b27_mean_v0.wav,controlled_firearm,1.50000000,confirmed,dataset shot timestamps
+RANGE-22,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/d41d4367-070a-48f8-b457-7f0897caea99_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-23,edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/bd0053c0-547f-4f27-8864-0763e2b8ce42_mean_v1.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-24,edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/a67ff046-e452-412a-ac51-159728387382_chan3_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-25,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/3e9e857b-ad46-45b1-bf87-863782c4b871_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-26,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/53bcb695-4358-46b3-9f96-d2d2a07bfb87_v1.wav,controlled_firearm,3.00000000,confirmed,dataset shot timestamps
+RANGE-27,edge-collected-gunshot-audio/edge-collected-gunshot-audio/ruger_ar_556_dot223_caliber/f5ffbd82-997e-40e8-92be-4d083a10b95e_v0.wav,controlled_firearm,6.00000000,confirmed,dataset shot timestamps
+RANGE-28,edge-collected-gunshot-audio/edge-collected-gunshot-audio/glock_17_9mm_caliber/fe7bf3b2-7a7a-4a47-9c7d-c6d4354a7cfd_v0.wav,controlled_firearm,0.07938776,confirmed,dataset shot timestamps
+RANGE-29,edge-collected-gunshot-audio/edge-collected-gunshot-audio/38s&ws_dot38_caliber/a9777bab-f297-479c-a1fd-43ca9395282a_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps
+RANGE-30,edge-collected-gunshot-audio/edge-collected-gunshot-audio/remington_870_12_gauge/32fa2ea1-e672-4404-a9be-acf8f37607da_v0.wav,controlled_firearm,0.00000000,confirmed,dataset shot timestamps

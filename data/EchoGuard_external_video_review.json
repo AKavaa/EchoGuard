@@ -1,0 +1,43 @@
+{
+  "purpose": "Exploratory comparison on six previously reviewed source videos. The six files are development diagnostics and were not used as training inputs. The original source videos for the Tuncer collection are unknown, so source overlap cannot be ruled out.",
+  "annotation_method": "Provisional gunfire reference times from video context, visible firing cues where available, and independently inspected waveform transients. Timestamp candidates need an audio listening pass before use as ground truth. These are selected reference points, not an exhaustive shot count. Background is scored only in explicitly labelled ranges or in the rain-and-traffic clip previously reviewed by the user.",
+  "clips": [
+    {
+      "file": "01-pubg-gameplay.mp4",
+      "source": "PUBG",
+      "gunfire_times": [9.51, 10.05, 10.68, 11.26],
+      "background_ranges": [[0.0, 9.0]],
+      "note": "Gameplay opens with movement and vehicle noise. The HUD ammo count drops during the burst near 9.5–11.4 seconds. The points sample one burst."
+    },
+    {
+      "file": "02-controlled-range.mp4",
+      "source": "controlled_firearm",
+      "gunfire_times": [2.56, 4.21, 4.69, 5.49, 6.29, 9.01, 10.79, 11.84],
+      "note": "Outdoor firing line, followed by a cut to the targets. Confirm individual audio peaks by listening."
+    },
+    {
+      "file": "03-no-gunfire-rain-and-traffic.webm",
+      "source": "no_gunfire",
+      "gunfire_times": [],
+      "note": "Rain and passing vehicles. Previously reviewed by the user as the no-gunfire example."
+    },
+    {
+      "file": "04-controlled-range-fort-custer.mp4",
+      "source": "controlled_firearm",
+      "gunfire_times": [2.20, 2.56, 3.01, 3.67, 4.35, 4.62],
+      "note": "A cluster of isolated transients aligns with the firing-line scene. Remaining windows without an anchor are unscored."
+    },
+    {
+      "file": "05-controlled-range-camp-perry.mp4",
+      "source": "controlled_firearm",
+      "gunfire_times": [0.91, 1.63, 2.38, 3.73, 4.64, 5.43, 6.48, 7.49, 8.21],
+      "note": "Several shooters are visible. Peaks are present both in the first three seconds and later. Individual timing and overlapping sources need listening confirmation."
+    },
+    {
+      "file": "06-controlled-range-indoor.mp4",
+      "source": "controlled_firearm",
+      "gunfire_times": [1.16, 3.48, 6.49, 7.06],
+      "note": "Indoor target footage with widely separated transients. Nearby secondary peaks are omitted to avoid counting the same event twice."
+    }
+  ]
+}
